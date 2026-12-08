@@ -1,9 +1,10 @@
 name: Autonomous Technical Blogging Agent
 
 on:
-  # Optional daily schedule (uncomment to enable automatic daily runs)
-  # schedule:
-  #   - cron: "30 3 * * *"
+  # Runs daily at 9:00 AM EST (14:00 UTC) and 6:00 PM EST (23:00 UTC)
+  schedule:
+    - cron: "0 14 * * *"
+    - cron: "0 23 * * *"
 
   workflow_dispatch:
     inputs:
