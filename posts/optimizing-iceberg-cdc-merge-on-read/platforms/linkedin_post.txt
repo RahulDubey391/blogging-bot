@@ -1,0 +1,14 @@
+🚨 Streaming 25k CDC events/sec into Apache Iceberg kept our ingestion latency under 45s—until p99 query latency spiked from 850ms to 48s.
+
+The pipeline wasn’t failing. Merge-on-Read (MoR) was working as designed, but it accumulated 120k+ tiny positional delete files in hours, crushing Trino during query planning. 
+
+Avoiding write amplification during ingestion often offloads an unbearable read-amplification tax to downstream engines. Here is how to balance the trade-off:
+
+🔹 The MoR Penalty: Setting `write.upsert.enabled=true` avoids rewriting 128MB Parquet files for single-row updates, but rapid tombstone generation floods metadata and forces expensive delete-bitmap projections at query time.
+🛠️ Decouple Ingest from Compaction: Never let your streaming pipeline handle file consolidation. Keep ingestion lean to maintain sub-minute SLAs, then trigger asynchronous, partition-aware maintenance on churn-heavy partitions.
+✅ Optimize the Maintenance Order: Run `rewrite_position_delete_files` first to coalesce fragmented deletes into larger files, followed by `rewrite_data_files` with bin-packing to purge tombstones permanently.
+📌 The Outcome: Sub-second dashboard queries restored without degrading real-time ingestion throughput.
+
+👉 Deep dive into the mechanics and Spark configs here: https://dev.to/rahuldubey391/solving-iceberg-cdc-write-amplification-with-dynamic-compaction-4ee
+
+#ApacheIceberg #DataLakehouse #DataEngineering #PySpark #SoftwareArchitecture

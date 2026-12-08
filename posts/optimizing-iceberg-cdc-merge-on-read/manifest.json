@@ -1,0 +1,41 @@
+{
+  "slug": "optimizing-iceberg-cdc-merge-on-read",
+  "title": "Mitigating Write Amplification in Iceberg CDC Pipelines with Dynamic Compaction",
+  "topic_category": "data-lake-lakehouse",
+  "summary": "Streaming change data capture into Apache Iceberg using Merge-on-Read frequently leads to severe write amplification and degraded query latencies over time. Implementing automated partition-aware compaction and delete file pruning resolves positional delete bloat while sustaining sub-minute ingestion SLAs.",
+  "key_takeaways": [
+    "Mechanics of Iceberg equality vs. positional deletes under high-frequency CDC workloads",
+    "Configuring write.merge.mode and write.upsert.enabled for optimal streaming ingestion throughput",
+    "Executing automated Spark-based rewrite_data_files and rewrite_position_delete_files procedures",
+    "Benchmarking read-amplification trade-offs between Copy-on-Write and Merge-on-Read in Trino engine"
+  ],
+  "code_focus": "PySpark batch script and Spark SQL CALL procedures invoking Iceberg's system.rewrite_data_files with bin-pack strategy and delete file compaction thresholds",
+  "tags": [
+    "iceberg",
+    "lakehouse",
+    "dataengineering",
+    "pyspark"
+  ],
+  "hashtags": [
+    "#ApacheIceberg",
+    "#DataLakehouse",
+    "#DataEngineering",
+    "#PySpark",
+    "#BigData"
+  ],
+  "created_at": "2026-12-08T20:02:05Z",
+  "devto_article_id": 5217235,
+  "devto_url": "https://dev.to/rahuldubey391/solving-iceberg-cdc-write-amplification-with-dynamic-compaction-4ee",
+  "devto_tags": [
+    "dataengineering",
+    "python",
+    "architecture",
+    "opensource"
+  ],
+  "x_post_id": "2130392837854490720",
+  "x_post_url": "https://x.com/i/web/status/2130392837854490720",
+  "bluesky_post_uri": "at://did:plc:r24mqcig4h4wph7oa3ou33et/app.bsky.feed.post/3n46nfrhsvw23",
+  "bluesky_post_url": "https://bsky.app/profile/droolingnerd96.bsky.social/post/3n46nfrhsvw23",
+  "linkedin_post_id": "urn:li:share:7536158703436115969",
+  "linkedin_post_url": "https://www.linkedin.com/feed/update/urn:li:share:7536158703436115969/"
+}

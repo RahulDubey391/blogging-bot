@@ -1,0 +1,9 @@
+Iceberg CDC Merge-on-Read kills read SLAs via delete bloat ⚡
+
+Fix write amp:
+🛠️ Dynamic compaction
+🧠 Prune positional deletes
+
+Deep dive 👇
+https://dev.to/rahuldubey391/solving-iceberg-cdc-write-amplification-with-dynamic-compaction-4ee
+#DataLakehouse #DataEngineering
