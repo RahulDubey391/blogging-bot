@@ -1,0 +1,19 @@
+🚨 A raw JSON-RPC timeout from an MCP server bubbled into our LLM context window at 3 AM. The agent parsed the error string as a user instruction—and attempted a cluster schema reset.
+
+The Model Context Protocol (MCP) standardizes tool integration, but explicitly offloads fault tolerance to the host application. In production, raw transport drops and malformed payloads quickly trigger toxic hallucination loops.
+
+Here is how to architect resilient MCP agents using LangGraph:
+
+🔹 Pre-dispatch validation interceptors: Enforce strict Pydantic contracts on dynamic LLM tool payloads before dispatching to the MCP transport, allowing the graph to catch and self-correct invalid syntax in-flight.
+
+🔹 Checkpointed session persistence: Leverage LangGraph’s MemorySaver to persist agent state and MCP tool registries across distributed worker restarts without losing conversational history.
+
+🔹 Graph-level fallback routing: Wrap upstream JSON-RPC timeouts with exponential backoff and route hard failures into dedicated fallback nodes instead of polluting the context window.
+
+🔹 Native HITL interrupt gates: Isolate high-blast-radius MCP tools behind graph breakpoints for mandatory human approval before execution.
+
+How are you isolating external tool failures in your production agent stacks?
+
+👉 Full architectural breakdown and code patterns: https://dev.to/rahuldubey391/building-resilient-mcp-agents-with-langgraph-stop-tool-call-failures-17ji-temp-slug-7184185
+
+#AgenticAI #LangGraph #Python #SoftwareArchitecture #AIAutomation

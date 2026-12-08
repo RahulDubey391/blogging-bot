@@ -1,0 +1,5 @@
+MCP tool calls will fail. 🛠️ Pair LangGraph checkpoints with Pydantic interceptors to auto-heal bad payloads and route around upstream timeouts. ⚡
+
+https://dev.to/rahuldubey391/building-resilient-mcp-agents-with-langgraph-stop-tool-call-failures-17ji-temp-slug-7184185
+
+#LangGraph #AgenticAI

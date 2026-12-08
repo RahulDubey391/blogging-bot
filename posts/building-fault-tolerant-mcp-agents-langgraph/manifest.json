@@ -1,0 +1,35 @@
+{
+  "slug": "building-fault-tolerant-mcp-agents-langgraph",
+  "title": "Building Fault-Tolerant MCP Agents with LangGraph and Resilient Tool Calling",
+  "topic_category": "agentic-ai",
+  "summary": "Model Context Protocol (MCP) integrations frequently encounter state desynchronization and failure when external tool calls experience transient network faults or malformed outputs. Architecting a durable LangGraph workflow with strict Pydantic contract validation and checkpointed state machines ensures deterministic recovery without losing conversational context.",
+  "key_takeaways": [
+    "Persisting dynamic MCP tool registry sessions using LangGraph MemorySaver checkpoints across distributed worker restarts",
+    "Implementing schema-level validation interceptors to capture and self-correct ill-formed LLM tool payloads prior to MCP dispatch",
+    "Configuring exponential backoff and fallback node routing inside LangGraph to gracefully handle upstream MCP server timeouts",
+    "Designing human-in-the-loop interrupt gates for high-blast-radius MCP tools using native graph breakpoints"
+  ],
+  "code_focus": "LangGraph StateGraph definition in Python orchestrating an AsyncMCPClient with Pydantic tool validation and MemorySaver persistence",
+  "tags": [
+    "agenticai",
+    "langgraph",
+    "python",
+    "systemdesign"
+  ],
+  "hashtags": [
+    "#AgenticAI",
+    "#LangGraph",
+    "#Python",
+    "#SoftwareArchitecture",
+    "#AIAutomation"
+  ],
+  "created_at": "2026-12-08T19:50:14Z",
+  "devto_article_id": 5217201,
+  "devto_url": "https://dev.to/rahuldubey391/building-resilient-mcp-agents-with-langgraph-stop-tool-call-failures-17ji-temp-slug-7184185",
+  "devto_tags": [
+    "python",
+    "ai",
+    "architecture",
+    "opensource"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "default_topics": [
+    "ai-automation",
+    "agentic-ai",
+    "data-engineering",
+    "data-lake-lakehouse"
+  ],
+  "topic_categories": {
+    "ai-automation": {
+      "label": "AI Automation & Workflows",
+      "keywords": [
+        "AI automation",
+        "LLM workflows",
+        "API orchestration",
+        "event-driven AI",
+        "document processing",
+        "evals and guardrails"
+      ]
+    },
+    "agentic-ai": {
+      "label": "Agentic AI & Multi-Agent Systems",
+      "keywords": [
+        "agentic AI",
+        "MCP server",
+        "tool calling",
+        "LangGraph",
+        "multi-agent orchestration",
+        "agent memory",
+        "human-in-the-loop"
+      ]
+    },
+    "data-engineering": {
+      "label": "Data Engineering & Pipelines",
+      "keywords": [
+        "data engineering",
+        "CDC pipelines",
+        "Apache Kafka",
+        "Apache Spark",
+        "dbt",
+        "Apache Airflow",
+        "streaming ETL",
+        "SQL performance"
+      ]
+    },
+    "data-lake-lakehouse": {
+      "label": "Data Lake & Lakehouse Architecture",
+      "keywords": [
+        "data lakehouse",
+        "Apache Iceberg",
+        "Delta Lake",
+        "Apache Hudi",
+        "Parquet optimization",
+        "Trino",
+        "Apache Doris",
+        "compaction & time travel"
+      ]
+    },
+    "llm-ops": {
+      "label": "LLMOps & Production AI",
+      "keywords": [
+        "RAG architecture",
+        "hybrid search",
+        "vector databases",
+        "prompt caching",
+        "model routing",
+        "observability"
+      ]
+    }
+  }
+}

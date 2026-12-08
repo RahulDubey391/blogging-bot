@@ -1,0 +1,8 @@
+.env
+CREDS.txt
+CREDS-*.txt
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.tmp

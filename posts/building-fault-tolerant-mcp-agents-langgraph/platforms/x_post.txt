@@ -1,0 +1,5 @@
+Unchecked MCP tool calls kill agent state. 🛠️
+
+Make them resilient with LangGraph checkpoints + schema interceptors ⚡👇
+https://dev.to/rahuldubey391/building-resilient-mcp-agents-with-langgraph-stop-tool-call-failures-17ji-temp-slug-7184185
+#LangGraph #AgenticAI
