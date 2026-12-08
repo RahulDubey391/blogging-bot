@@ -1,0 +1,5 @@
+Iceberg MoR CDC causes nasty positional delete bloat ⚡
+
+Automate partition compaction & delete pruning to protect sub-minute SLAs without killing read queries 🛠️🚀
+
+https://dev.to/rahuldubey391/solving-iceberg-cdc-write-amplification-with-dynamic-compaction-4ee #ApacheIceberg #DataEngineering
