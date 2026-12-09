@@ -1,0 +1,9 @@
+Direct LLM calls kill throughput. ⚡
+
+Scale right:
+🛠️ Kafka decouples ingestion
+🧠 Redis semantic cache cuts tokens
+🚀 Pydantic validates outputs
+
+https://dev.to/rahuldubey391/building-resilient-event-driven-llm-systems-with-kafka-and-redis-4cle
+#LLMOps #AI

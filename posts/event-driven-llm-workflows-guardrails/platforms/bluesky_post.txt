@@ -1,0 +1,8 @@
+Scaling bursty LLM pipelines: ⚡
+• Kafka to decouple ingestion
+• Redis semantic caching for token burn
+• Pydantic guardrails for deterministic output 🛠️
+
+Deep dive 📌:
+https://dev.to/rahuldubey391/building-resilient-event-driven-llm-systems-with-kafka-and-redis-4cle
+#LLMOps #DataEngineering
