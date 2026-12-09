@@ -1,0 +1,8 @@
+Default Spark state stores will OOM under high load ⚡
+
+🛠️ Offload heap to RocksDB
+🧠 Bound eviction with watermarks
+
+Fix it 👇
+https://dev.to/rahuldubey391/stop-spark-streaming-ooms-scaling-state-stores-with-rocksdb-3cge
+#DataEngineering #ApacheSpark

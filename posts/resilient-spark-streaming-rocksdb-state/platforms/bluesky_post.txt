@@ -1,0 +1,7 @@
+High-cardinality state killing Spark executors? 🛠️
+
+Offload to off-heap RocksDB + tune event-time watermarks to eliminate JVM OOMs and bound state growth ⚡
+
+📌 https://dev.to/rahuldubey391/stop-spark-streaming-ooms-scaling-state-stores-with-rocksdb-3cge
+
+#ApacheSpark #DataEngineering

@@ -1,0 +1,41 @@
+{
+  "slug": "resilient-spark-streaming-rocksdb-state",
+  "title": "Architecting Resilient Spark Streaming Pipelines with RocksDB State Stores",
+  "topic_category": "data-engineering",
+  "summary": "Default in-memory state management in Apache Spark Structured Streaming quickly collapses under high-cardinality stateful aggregations. Offloading checkpoint state to off-heap RocksDB combined with aggressive event-time watermarking ensures predictable memory footprints and eliminates out-of-memory executor failures.",
+  "key_takeaways": [
+    "Configure RocksDB as the off-heap state store provider to decouple state volume from executor JVM heap limits.",
+    "Tune watermark delay thresholds to bound state eviction without prematurely dropping late-arriving CDC records.",
+    "Implement custom stateful logic using flatMapGroupsWithState to control record TTL and lifecycle management.",
+    "Monitor checkpoint write latencies and SST file compaction to prevent micro-batch processing degradation."
+  ],
+  "code_focus": "PySpark Structured Streaming pipeline configuration using RocksDBStateStoreProvider and flatMapGroupsWithState state eviction logic",
+  "tags": [
+    "dataengineering",
+    "spark",
+    "streaming",
+    "kafka"
+  ],
+  "hashtags": [
+    "#DataEngineering",
+    "#ApacheSpark",
+    "#Kafka",
+    "#StreamingETL",
+    "#BigData"
+  ],
+  "created_at": "2026-12-09T16:38:51Z",
+  "devto_article_id": 5224678,
+  "devto_url": "https://dev.to/rahuldubey391/stop-spark-streaming-ooms-scaling-state-stores-with-rocksdb-3cge",
+  "devto_tags": [
+    "dataengineering",
+    "spark",
+    "architecture",
+    "devops"
+  ],
+  "x_post_id": "2130704070902174037",
+  "x_post_url": "https://x.com/i/web/status/2130704070902174037",
+  "bluesky_post_uri": "at://did:plc:r24mqcig4h4wph7oa3ou33et/app.bsky.feed.post/3n4asiyofgx2d",
+  "bluesky_post_url": "https://bsky.app/profile/droolingnerd96.bsky.social/post/3n4asiyofgx2d",
+  "linkedin_post_id": "urn:li:share:7536469898835918849",
+  "linkedin_post_url": "https://www.linkedin.com/feed/update/urn:li:share:7536469898835918849/"
+}
