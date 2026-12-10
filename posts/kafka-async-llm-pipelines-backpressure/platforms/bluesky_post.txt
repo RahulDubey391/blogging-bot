@@ -1,0 +1,4 @@
+LLM 429 cascades kill async pipelines ⚡ Instead of dumb retries, we use Kafka pause/resume controls synced to a Redis token bucket. Zero rate limits, max throughput 🛠️
+
+https://dev.to/rahuldubey391/stop-429-cascades-scaling-async-llm-pipelines-with-kafka-python-2e39
+#LLMOps #DataEngineering

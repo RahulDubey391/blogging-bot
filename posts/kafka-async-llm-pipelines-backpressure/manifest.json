@@ -1,0 +1,41 @@
+{
+  "slug": "kafka-async-llm-pipelines-backpressure",
+  "title": "Scaling High-Throughput Async LLM Pipelines with Kafka and Adaptive Backpressure",
+  "topic_category": "ai-automation",
+  "summary": "High-volume generative AI workloads frequently overwhelm downstream model provider quotas, causing catastrophic cascading retries and pipeline stalls. By combining Apache Kafka partition-aware consumers with dynamic token-bucket backpressure controllers, teams can maximize inference throughput while strictly adhering to provider rate limits.",
+  "key_takeaways": [
+    "Designing an adaptive token-bucket rate limiter that intercepts Kafka consumers prior to model inference dispatch.",
+    "Mitigating HTTP 429 quota exhaustion deterministically using exponential pause-and-resume consumer controls and dead-letter queues.",
+    "Tracking real-time token consumption metrics in Redis to dynamically modulate async worker concurrency.",
+    "Minimizing end-to-end pipeline latency during traffic bursts via automated batch compaction and proactive consumer rebalancing."
+  ],
+  "code_focus": "Asynchronous Python consumer loop using aiokafka and Redis-backed token buckets with explicit consumer pause/resume backpressure hooks.",
+  "tags": [
+    "ai",
+    "kafka",
+    "python",
+    "dataengineering"
+  ],
+  "hashtags": [
+    "#AIWorkflows",
+    "#DataEngineering",
+    "#ApacheKafka",
+    "#LLMOps",
+    "#SoftwareArchitecture"
+  ],
+  "created_at": "2026-12-10T10:59:39Z",
+  "devto_article_id": 5230842,
+  "devto_url": "https://dev.to/rahuldubey391/stop-429-cascades-scaling-async-llm-pipelines-with-kafka-python-2e39",
+  "devto_tags": [
+    "ai",
+    "python",
+    "dataengineering",
+    "architecture"
+  ],
+  "x_post_id": "2130981083147645176",
+  "x_post_url": "https://x.com/i/web/status/2130981083147645176",
+  "bluesky_post_uri": "at://did:plc:r24mqcig4h4wph7oa3ou33et/app.bsky.feed.post/3n4cpz7qkoo2c",
+  "bluesky_post_url": "https://bsky.app/profile/droolingnerd96.bsky.social/post/3n4cpz7qkoo2c",
+  "linkedin_post_id": "urn:li:share:7536746892588929024",
+  "linkedin_post_url": "https://www.linkedin.com/feed/update/urn:li:share:7536746892588929024/"
+}

@@ -1,0 +1,8 @@
+Retrying LLM 429s blindly kills throughput. ⚡
+
+Scale safely with:
+🧠 Kafka pause/resume backpressure
+🛠️ Dynamic Redis token buckets
+
+#LLMOps #DataEngineering 👇
+https://dev.to/rahuldubey391/stop-429-cascades-scaling-async-llm-pipelines-with-kafka-python-2e39
