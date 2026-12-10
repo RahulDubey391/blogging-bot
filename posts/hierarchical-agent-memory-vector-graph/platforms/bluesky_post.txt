@@ -1,0 +1,6 @@
+Pure vector search drops causal context in multi-turn agents. 🛠️
+
+Fix: Blend dense vectors with temporal graphs to preserve execution state & causal chains. ⚡
+
+#AgenticAI #VectorDB
+https://dev.to/rahuldubey391/stop-agent-memory-loss-building-a-hybrid-vector-and-graph-store-in-python-8mm
