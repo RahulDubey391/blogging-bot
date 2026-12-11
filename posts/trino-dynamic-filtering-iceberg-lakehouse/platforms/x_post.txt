@@ -1,0 +1,8 @@
+Your Iceberg joins are slow because Trino scans dead files. ⚡
+
+🛠️ Push dynamic filters to scan ops
+🧠 Use Puffin stats for MinMax pruning
+
+Details 👇
+https://dev.to/rahuldubey391/turbocharge-trino-on-iceberg-dynamic-filtering-and-minmax-pruning-4ne
+#Trino #DataEngineering
