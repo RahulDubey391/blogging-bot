@@ -1,0 +1,6 @@
+Mid-run tool failures leave external systems in dirty states. ⚡
+
+Solve it with Saga patterns: pair actions with compensating rollbacks for deterministic recovery. 🛠️
+
+https://dev.to/rahuldubey391/implementing-the-saga-pattern-for-state-rollbacks-in-ai-agents-4ghf
+#AgenticAI #DistributedSystems
