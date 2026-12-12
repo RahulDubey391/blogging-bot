@@ -1,0 +1,15 @@
+🚨 Static Hive-style partitioning (`/date/tenant_id/`) is an architectural dead-end for high-throughput streaming. 
+
+When one enterprise tenant spikes 40x, your pipeline drowns in long-tail partition skew, driver OOMs, and small-file sprawl across object storage.
+
+Here is how we stabilized our streaming telemetry pipelines using Delta Lake Liquid Clustering:
+
+🔹 Decouple Layout from Ingestion: Traditional directory hierarchies hardcode physical file paths to logical query filters. Using `CLUSTER BY` breaks this coupling, allowing Delta to dynamically group related records across files without rigid partitioning schemes.
+
+🛠️ Eliminate Costly Full-Table Rewrites: Legacy `OPTIMIZE ... ZORDER BY` sweeps are computationally brutal and often take longer than the ingestion cadence itself. Liquid Clustering operates incrementally, compacting only actively fragmented spaces without table-wide rewrites.
+
+📌 Audit Pruning via Transaction Logs: Skip the guesswork. Inspect Delta’s commit log metadata and file-level MinMax statistics (`stats.numRecords`, `minValues`, `maxValues`) directly to verify exact file skipping on clustered columns.
+
+👉 Read the full architectural breakdown and benchmarks: https://dev.to/rahuldubey391/eliminate-data-skew-in-streaming-pipelines-with-liquid-clustering-55hc
+
+#DataEngineering #DeltaLake #DataLakehouse #ApacheSpark #BigData

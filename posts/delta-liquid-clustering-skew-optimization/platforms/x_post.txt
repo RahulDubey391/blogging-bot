@@ -1,0 +1,7 @@
+Hive partitioning kills streaming writes with file skew. ⚡
+
+Delta Liquid Clustering adapts layout dynamically—zero full rewrites. 🛠️🧠
+
+Read more 👇
+https://dev.to/rahuldubey391/eliminate-data-skew-in-streaming-pipelines-with-liquid-clustering-55hc
+#DataEngineering #DeltaLake

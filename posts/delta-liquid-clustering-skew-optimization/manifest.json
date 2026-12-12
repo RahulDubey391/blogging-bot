@@ -1,0 +1,41 @@
+{
+  "slug": "delta-liquid-clustering-skew-optimization",
+  "title": "Taming Data Skew with Delta Lake Liquid Clustering in High-Velocity Ingestion",
+  "topic_category": "data-lake-lakehouse",
+  "summary": "Static partitioning models suffer from catastrophic file fragmentation and query skew under high-throughput streaming writes. This guide demonstrates how Delta Lake liquid clustering dynamically adapts physical layout to optimize read-pruning without costly repartitioning jobs.",
+  "key_takeaways": [
+    "Identify architectural failure points where traditional Hive-style physical partitioning creates partition skew and small-file sprawl.",
+    "Implement incremental liquid clustering via CLUSTER BY syntax to decouple physical data layout from ingestion cadence.",
+    "Evaluate trade-offs between legacy OPTIMIZE Z-ORDER full table rewrites and dynamic clustered table compactions.",
+    "Monitor read-skipping efficiency by querying Delta Lake transaction logs and file-level MinMax statistics in metadata."
+  ],
+  "code_focus": "PySpark and Delta Lake SQL scripts configuring CLUSTER BY keys, triggering incremental OPTIMIZE runs, and querying commit metadata for data skipping efficiency.",
+  "tags": [
+    "deltalake",
+    "dataengineering",
+    "spark",
+    "lakehouse"
+  ],
+  "hashtags": [
+    "#DeltaLake",
+    "#DataLakehouse",
+    "#DataEngineering",
+    "#ApacheSpark",
+    "#BigData"
+  ],
+  "created_at": "2026-12-12T06:54:53Z",
+  "devto_article_id": 5245543,
+  "devto_url": "https://dev.to/rahuldubey391/eliminate-data-skew-in-streaming-pipelines-with-liquid-clustering-55hc",
+  "devto_tags": [
+    "dataengineering",
+    "spark",
+    "architecture",
+    "database"
+  ],
+  "x_post_id": "2131644305051705562",
+  "x_post_url": "https://x.com/i/web/status/2131644305051705562",
+  "bluesky_post_uri": "at://did:plc:r24mqcig4h4wph7oa3ou33et/app.bsky.feed.post/3n4hdbqnrvx27",
+  "bluesky_post_url": "https://bsky.app/profile/droolingnerd96.bsky.social/post/3n4hdbqnrvx27",
+  "linkedin_post_id": "urn:li:share:7537410123732996096",
+  "linkedin_post_url": "https://www.linkedin.com/feed/update/urn:li:share:7537410123732996096/"
+}

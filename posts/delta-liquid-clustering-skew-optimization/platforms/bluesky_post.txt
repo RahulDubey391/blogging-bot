@@ -1,0 +1,6 @@
+Static partitioning kills streaming ingestion with skew & small files ⚡
+
+Delta Lake's `CLUSTER BY` adapts physical layout dynamically—no costly Z-ORDER rewrites 🛠️
+
+https://dev.to/rahuldubey391/eliminate-data-skew-in-streaming-pipelines-with-liquid-clustering-55hc
+#DeltaLake #DataEngineering
