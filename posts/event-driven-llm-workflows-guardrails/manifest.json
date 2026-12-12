@@ -1,0 +1,41 @@
+{
+  "slug": "event-driven-llm-workflows-guardrails",
+  "title": "Architecting Event-Driven LLM Workflows with Semantic Caching and Guardrails",
+  "topic_category": "ai-automation",
+  "summary": "High-throughput asynchronous LLM pipelines frequently struggle with latency spikes, nondeterministic failures, and runaway token costs under burst traffic. Decoupling ingestion with Kafka and enforcing hybrid semantic caching alongside dual-phase Pydantic validation guarantees predictable latency and structural integrity.",
+  "key_takeaways": [
+    "Design asynchronous message-driven queues to decouple client ingestion from slow downstream LLM inference stages.",
+    "Implement a Redis-backed semantic vector cache with cosine thresholding to bypass redundant generation costs.",
+    "Enforce dual-phase validation using Pydantic schemas and deterministic grammar constraints at runtime.",
+    "Construct dead-letter queue triage patterns triggered automatically by structural schema violations and low-confidence evals."
+  ],
+  "code_focus": "FastAPI and RedisVL semantic cache middleware with Pydantic schema validation and Kafka dead-letter event publishing",
+  "tags": [
+    "aiautomation",
+    "python",
+    "fastapi",
+    "redis"
+  ],
+  "hashtags": [
+    "#AIAutomation",
+    "#LLMOps",
+    "#SoftwareArchitecture",
+    "#DataEngineering",
+    "#Python"
+  ],
+  "created_at": "2026-12-09T07:25:50Z",
+  "devto_article_id": 5220529,
+  "devto_url": "https://dev.to/rahuldubey391/building-resilient-event-driven-llm-systems-with-kafka-and-redis-4cle",
+  "devto_tags": [
+    "python",
+    "ai",
+    "architecture",
+    "redis"
+  ],
+  "x_post_id": "2130564913957630281",
+  "x_post_url": "https://x.com/i/web/status/2130564913957630281",
+  "bluesky_post_uri": "at://did:plc:r24mqcig4h4wph7oa3ou33et/app.bsky.feed.post/3n47tmb4m7e2p",
+  "bluesky_post_url": "https://bsky.app/profile/droolingnerd96.bsky.social/post/3n47tmb4m7e2p",
+  "linkedin_post_id": "urn:li:share:7536330723419500544",
+  "linkedin_post_url": "https://www.linkedin.com/feed/update/urn:li:share:7536330723419500544/"
+}

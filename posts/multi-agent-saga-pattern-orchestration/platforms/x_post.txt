@@ -1,0 +1,5 @@
+Agent tool failures corrupt downstream state ⚡
+
+Stop blind retries. Use the Saga pattern for compensating transactions & state rollbacks 🛠️👇
+https://dev.to/rahuldubey391/implementing-the-saga-pattern-for-state-rollbacks-in-ai-agents-4ghf
+#AgenticAI #DistributedSystems

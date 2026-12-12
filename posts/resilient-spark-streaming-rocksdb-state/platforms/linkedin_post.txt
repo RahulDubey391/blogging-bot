@@ -1,0 +1,17 @@
+🚨 If your stateful Spark Streaming pipeline relies on the default in-memory state store, a 3 AM cascading OOM isn't an edge case—it's an inevitability.
+
+At tens of millions of keys, storing operational state inside the JVM heap triggers brutal garbage collection pauses and unrecoverable restart loops. 
+
+Here is how to architect resilient, high-cardinality streaming pipelines:
+
+🔹 Offload to RocksDB: Switch to `RocksDBStateStoreProvider`. Decouple state volume from JVM heap limits by pushing working state off-heap into native memory, instantly stabilizing executor runtimes.
+
+🔹 Aggressively tune watermarks: Bound state eviction strictly against real SLA delays. Loose thresholds hoard unnecessary state and bloat storage; overly aggressive ones silently drop late-arriving records.
+
+🔹 Control state lifecycles with `flatMapGroupsWithState`: For complex schemas, implement explicit record TTLs and custom eviction logic instead of relying purely on default engine watermarks.
+
+🔹 Monitor SST compactions & checkpoint I/O: RocksDB offloads heap pressure, but local disk throughput and remote checkpoint commit latencies will quickly become your next micro-batch bottleneck if left unmonitored.
+
+👉 Read the complete architectural breakdown and tuning guide: https://dev.to/rahuldubey391/stop-spark-streaming-ooms-scaling-state-stores-with-rocksdb-3cge
+
+#DataEngineering #ApacheSpark #DistributedSystems #StreamingETL #BigData

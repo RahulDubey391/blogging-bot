@@ -1,0 +1,15 @@
+🚨 Joining 40B rows against 14 lookup keys shouldn’t scan 4.2 TB off S3. Yet in production lakehouses, dynamic filtering fails silently more often than you think.
+
+When your build side is microscopic, your probe scan shouldn't choke the cluster. Here is how to ensure Trino dynamic filtering and Iceberg MinMax pruning actually fire:
+
+🔹 Propagate Join Keys Early: Tune Trino’s dynamic filtering collection thresholds so probe-side Iceberg split scheduling waits for runtime join keys instead of launching speculative full table scans.
+
+🔹 Generate Iceberg Puffin Stats: Collect statistics with Theta Sketches. Without accurate cross-table NDVs (number of distinct values), the CBO miscalculates join selectivity and disables dynamic filter generation.
+
+🔹 Optimize Parquet Layout: Sort or cluster Iceberg tables on join keys during ingestion. Unsorted data blurs row-group boundaries, rendering Parquet page-level MinMax vector skipping useless.
+
+🔹 Audit via EXPLAIN ANALYZE: Don't guess—inspect the distributed execution plan. Confirm that `dynamicFilter` is actively pushed down into the Iceberg scan operators rather than filtered post-scan.
+
+👉 Deep dive into the mechanics and configuration recipes here: https://dev.to/rahuldubey391/turbocharge-trino-on-iceberg-dynamic-filtering-and-minmax-pruning-4ne
+
+#DataLakehouse #ApacheIceberg #Trino #DataEngineering #BigData

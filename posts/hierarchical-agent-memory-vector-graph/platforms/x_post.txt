@@ -1,0 +1,7 @@
+Pure vector memory breaks agents. 🧠
+
+Pair Knowledge Graphs (causality) with Vectors (semantic recall) to stop context rot. ⚡
+
+Deep dive 👇
+https://dev.to/rahuldubey391/stop-agent-memory-loss-building-a-hybrid-vector-and-graph-store-in-python-8mm
+#AgenticAI #AIArchitecture

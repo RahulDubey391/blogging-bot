@@ -1,0 +1,5 @@
+⚡ Slow joins on Iceberg? Pair Trino dynamic filtering with Iceberg Puffin stats (Theta sketches) to prune files at runtime and kill redundant scan I/O. 🛠️
+
+https://dev.to/rahuldubey391/turbocharge-trino-on-iceberg-dynamic-filtering-and-minmax-pruning-4ne
+
+#DataLakehouse #Trino #ApacheIceberg

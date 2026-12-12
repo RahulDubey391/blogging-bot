@@ -1,0 +1,16 @@
+🚨 At 2 AM, your autonomous agent provisions an Okta tenant, spins up an AWS database, charges Stripe $12k—and crashes on step 4. 
+
+Traditional ACID transactions can’t save you when your transactional boundary spans third-party SaaS APIs and cloud microservices. If an agent tool fails mid-chain, you are left with zombie state and corrupted data.
+
+To build production-grade multi-agent systems, adopt a classic distributed systems pattern: The Saga Pattern.
+
+Here is how to architect state rollbacks in agentic workflows:
+
+🔹 Pair Forward & Compensating Actions: Every mutating agent tool (e.g., `provision_tenant`) must have a corresponding, deterministic rollback action (e.g., `deprovision_tenant`) executed in reverse order on failure.
+🛠️ Enforce Strict Coordinator Idempotency: Network drops and LLM re-triggers will duplicate requests. Use idempotent tokens across all tool runs to eliminate accidental double-mutations.
+📌 Persist to an Append-Only Event Log: Store every state transition durably before firing API calls. If the agent node crashes mid-rollback, the coordinator recovers and resumes the compensation chain.
+✅ Gate Non-Reversible Side Effects with HITL: Wire transfers and outbound emails can’t be rolled back. Intercept them with checkpointed Human-in-the-Loop review nodes before execution.
+
+👉 Read the full architectural breakdown and implementation guide: https://dev.to/rahuldubey391/implementing-the-saga-pattern-for-state-rollbacks-in-ai-agents-4ghf
+
+#AgenticAI #DistributedSystems #SoftwareArchitecture #LangGraph #Python

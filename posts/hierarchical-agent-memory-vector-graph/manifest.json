@@ -1,0 +1,41 @@
+{
+  "slug": "hierarchical-agent-memory-vector-graph",
+  "title": "Architecting Hierarchical Agent Memory with Hybrid Vector and Graph Stores",
+  "topic_category": "agentic-ai",
+  "summary": "Autonomous agents suffer from context degradation and catastrophic forgetting during complex, multi-turn task lifecycles. This guide details a hybrid persistence layer combining temporal knowledge graphs for factual causal chains with dense vector indices for semantic recall.",
+  "key_takeaways": [
+    "Implement a dual-tier agent memory architecture separating short-term working context from durable episodic memory.",
+    "Model temporal relationships and tool execution state using entity-relation graphs to preserve causal reasoning.",
+    "Execute hybrid retrieval pipelines that merge Cypher-based graph traversals with vector similarity ranking.",
+    "Prevent unbounded memory bloat through automated summarization pipelines and recency-weighted decay scoring."
+  ],
+  "code_focus": "Python implementation of a LangGraph custom memory checkpointer querying Neo4j Cypher and Qdrant vector search in parallel.",
+  "tags": [
+    "agenticai",
+    "python",
+    "vectordb",
+    "graphdb"
+  ],
+  "hashtags": [
+    "#AgenticAI",
+    "#AIArchitecture",
+    "#KnowledgeGraphs",
+    "#VectorDatabase",
+    "#LangGraph"
+  ],
+  "created_at": "2026-12-10T04:52:53Z",
+  "devto_article_id": 5228054,
+  "devto_url": "https://dev.to/rahuldubey391/stop-agent-memory-loss-building-a-hybrid-vector-and-graph-store-in-python-8mm",
+  "devto_tags": [
+    "ai",
+    "python",
+    "architecture",
+    "machinelearning"
+  ],
+  "x_post_id": "2130888787609932056",
+  "x_post_url": "https://x.com/i/web/status/2130888787609932056",
+  "bluesky_post_uri": "at://did:plc:r24mqcig4h4wph7oa3ou33et/app.bsky.feed.post/3n4c3jibn3h2c",
+  "bluesky_post_url": "https://bsky.app/profile/droolingnerd96.bsky.social/post/3n4c3jibn3h2c",
+  "linkedin_post_id": "urn:li:share:7536654596585353217",
+  "linkedin_post_url": "https://www.linkedin.com/feed/update/urn:li:share:7536654596585353217/"
+}

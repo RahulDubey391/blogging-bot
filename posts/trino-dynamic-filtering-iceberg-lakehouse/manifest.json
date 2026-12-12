@@ -1,0 +1,41 @@
+{
+  "slug": "trino-dynamic-filtering-iceberg-lakehouse",
+  "title": "Optimizing Trino Dynamic Filtering and MinMax Pruning on Iceberg Lakehouses",
+  "topic_category": "data-lake-lakehouse",
+  "summary": "Large analytical joins across Apache Iceberg tables often degrade performance due to excessive file scanning and delayed partition pruning. Implementing Trino dynamic filtering combined with Iceberg Puffin index statistics eliminates redundant object storage I/O and accelerates selective join execution.",
+  "key_takeaways": [
+    "Configuring Trino dynamic filtering thresholds to propagate runtime join keys directly into Iceberg scan operators",
+    "Generating and utilizing Iceberg Puffin statistics files with Theta Sketches for accurate cross-table cardinality estimation",
+    "Diagnosing scan-phase predicate pushdown failures using Trino EXPLAIN ANALYZE distributed execution graphs",
+    "Tuning Parquet page-level dictionary encoding and row-group boundaries to maximize MinMax vector skipping"
+  ],
+  "code_focus": "Trino catalog configuration (`iceberg.properties`), table property adjustments for Puffin NDV stats, and an annotated `EXPLAIN (TYPE DISTRIBUTED)` query plan illustrating dynamic scan pruning.",
+  "tags": [
+    "trino",
+    "iceberg",
+    "lakehouse",
+    "sql"
+  ],
+  "hashtags": [
+    "#DataLakehouse",
+    "#ApacheIceberg",
+    "#Trino",
+    "#DataEngineering",
+    "#BigData"
+  ],
+  "created_at": "2026-12-11T06:56:38Z",
+  "devto_article_id": 5237433,
+  "devto_url": "https://dev.to/rahuldubey391/turbocharge-trino-on-iceberg-dynamic-filtering-and-minmax-pruning-4ne",
+  "devto_tags": [
+    "dataengineering",
+    "sql",
+    "opensource",
+    "architecture"
+  ],
+  "x_post_id": "2131282351317520839",
+  "x_post_url": "https://x.com/i/web/status/2131282351317520839",
+  "bluesky_post_uri": "at://did:plc:r24mqcig4h4wph7oa3ou33et/app.bsky.feed.post/3n4esvtj3542l",
+  "bluesky_post_url": "https://bsky.app/profile/droolingnerd96.bsky.social/post/3n4esvtj3542l",
+  "linkedin_post_id": "urn:li:share:7537048171483385856",
+  "linkedin_post_url": "https://www.linkedin.com/feed/update/urn:li:share:7537048171483385856/"
+}

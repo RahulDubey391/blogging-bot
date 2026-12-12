@@ -1,0 +1,17 @@
+🚨 Standard exponential backoff will murder your Kafka consumers during an LLM rate-limit storm.
+
+When downstream providers throw HTTP 429s and async workers sleep waiting for quotas to clear, heartbeat starvation kicks in. The coordinator marks consumers dead, triggers cluster-wide rebalances, and re-dumps uncommitted offsets onto surviving workers—amplifying the blast radius.
+
+LLM rate limits are multidimensional (RPM vs. TPM). Here is how to run maximum-throughput pipelines without cascading failures:
+
+🛠️ Dual-Constraint Token Buckets: Intercept records before dispatch using a centralized Redis token bucket that tracks both Requests and Tokens atomically via Lua scripts.
+
+🔹 Pause-and-Resume over Sleep: Never use naive sleep loops inside an async consumer. Trigger Kafka’s partition-aware `pause()` to hold off ingestion while maintaining active heartbeats, then `resume()` when tokens refill.
+
+📌 Dynamic Concurrency Throttling: Modulate async worker concurrency in real time based on prompt token payloads—scale down concurrency for heavy 25k-token docs, scale up for lightweight calls.
+
+✅ Deterministic DLQ Routing: Offload persistent quota exhaustion to an adaptive dead-letter queue with exponential backoff to prevent poison-pill partition blockages.
+
+👉 Deep-dive technical write-up and implementation: https://dev.to/rahuldubey391/stop-429-cascades-scaling-async-llm-pipelines-with-kafka-python-2e39
+
+#DataEngineering #ApacheKafka #LLMOps #SoftwareArchitecture #DistributedSystems
